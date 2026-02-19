@@ -1,0 +1,24 @@
+[package]
+name = "soul-terminal-app"
+description = "Application harness for soul-terminal (native + WASM)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+soul-terminal-core = { workspace = true }
+soul-terminal-widgets = { workspace = true }
+soul-terminal-render = { workspace = true }
+winit = { workspace = true }
+wgpu = { workspace = true }
+log = { workspace = true }
+pollster = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = { workspace = true }
+wasm-bindgen-futures = { workspace = true }
+web-sys = { workspace = true, features = ["Document", "Window", "Element", "HtmlCanvasElement"] }
+console_log = { workspace = true }
+console_error_panic_hook = { workspace = true }

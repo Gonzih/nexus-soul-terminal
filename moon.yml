@@ -1,0 +1,42 @@
+language: rust
+type: library
+platform: system
+
+tags:
+  - rust
+  - gpu
+  - terminal
+
+tasks:
+  build:
+    command: cargo build
+    inputs:
+      - "crates/*/src/**/*.rs"
+      - "crates/*/Cargo.toml"
+      - "Cargo.toml"
+
+  test:
+    command: cargo test
+    inputs:
+      - "crates/*/src/**/*.rs"
+      - "crates/*/Cargo.toml"
+      - "Cargo.toml"
+
+  check:
+    command: cargo check
+    inputs:
+      - "crates/*/src/**/*.rs"
+      - "crates/*/Cargo.toml"
+      - "Cargo.toml"
+
+  fmt:
+    command: cargo fmt --check
+    inputs:
+      - "crates/*/src/**/*.rs"
+
+  clippy:
+    command: cargo clippy -- -D warnings
+    inputs:
+      - "crates/*/src/**/*.rs"
+      - "crates/*/Cargo.toml"
+      - "Cargo.toml"

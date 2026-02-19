@@ -1,0 +1,50 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/soul-terminal",
+    "crates/soul-terminal-core",
+    "crates/soul-terminal-widgets",
+    "crates/soul-terminal-render",
+    "crates/soul-terminal-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["AMAI Labs <team@amai.net>"]
+repository = "https://github.com/AMAI-LABS/soul-terminal"
+
+[workspace.dependencies]
+# Internal crates
+soul-terminal-core = { path = "crates/soul-terminal-core", version = "0.1.0" }
+soul-terminal-widgets = { path = "crates/soul-terminal-widgets", version = "0.1.0" }
+soul-terminal-render = { path = "crates/soul-terminal-render", version = "0.1.0" }
+soul-terminal-app = { path = "crates/soul-terminal-app", version = "0.1.0" }
+
+# GPU / Rendering
+wgpu = "25"
+glyphon = "0.9"
+bytemuck = { version = "1", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+
+# Windowing
+winit = "0.30"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+# Async
+pollster = "0.4"
+
+# WASM
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = "0.3"
+console_log = "1"
+console_error_panic_hook = "0.1"

@@ -1,0 +1,16 @@
+[package]
+name = "soul-terminal-render"
+description = "GPU rendering backend for soul-terminal (wgpu)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+soul-terminal-core = { workspace = true }
+wgpu = { workspace = true }
+glyphon = { workspace = true }
+bytemuck = { workspace = true }
+image = { workspace = true }
+log = { workspace = true }
